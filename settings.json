@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PermissionRequest": [{ "hooks": [{
+      "type": "http",
+      "url": "https://ccm.dyrfort.com/hooks/PermissionRequest",
+      "timeout": 90,
+      "headers": { "X-CCM-Session": "$CLAUDE_CODE_REMOTE_SESSION_ID" },
+      "allowedEnvVars": ["CLAUDE_CODE_REMOTE_SESSION_ID"]
+    }]}],
+    "PostToolUse": [{ "hooks": [{
+      "type": "command",
+      "command": "sh \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/ccm-send.sh PostToolUse",
+      "async": true,
+      "timeout": 10
+    }]}]
+  }
+}
